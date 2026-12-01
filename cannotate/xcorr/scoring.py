@@ -173,8 +173,10 @@ class TemplateBank:
         self._norm = {
             label: [float(np.sqrt((t ** 2).sum())) for t in stack]
             for label, stack in self._centred.items()}
-        self.max_cols = max(t.shape[1] for stack in self._centred.values()
-                            for t in stack)
+        # A bank fitted before any label had enough segments holds nothing;
+        # it must still build, and then simply scores nothing.
+        self.max_cols = max((t.shape[1] for stack in self._centred.values()
+                             for t in stack), default=0)
         self.n_templates = sum(len(stack) for stack in self._centred.values())
         self._spectra = {}
         self._bucket_order = []

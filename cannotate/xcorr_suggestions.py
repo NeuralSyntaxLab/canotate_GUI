@@ -96,6 +96,8 @@ class SuggestionEngine:
         """Every label scored against *query*, best first."""
         if query is None or query.shape[1] < 2:
             return []
+        if self._scorer.n_templates == 0:        # nothing fitted yet
+            return []
 
         results = []
         too_long = {}
